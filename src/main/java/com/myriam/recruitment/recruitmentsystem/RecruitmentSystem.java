@@ -5,7 +5,7 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 public class RecruitmentSystem implements Serializable {
-    private static final long serialVersionUID = 1L;
+    private static final long serialVersionUID = 2L;
     private static RecruitmentSystem instance;
 
     private final Map<String, User> users;
@@ -24,7 +24,7 @@ public class RecruitmentSystem implements Serializable {
     }
 
     public void addUser(User user) {
-        users.put(user.getEmail(), user);
+        users.put(key(user.getEmail()), user);
         System.out.println("✅ User added.");
     }
 
@@ -62,11 +62,15 @@ public class RecruitmentSystem implements Serializable {
     }
 
     public User login(String email, String password) {
-        User user = users.get(email);
-        if (user != null && user.getPassword().equals(password)) {
-            return user;
+        if (email == null) {
+            return null;
         }
-        return null;
+        User user = users.get(key(email));
+        return user != null && user.checkPassword(password) ? user : null;
+    }
+
+    private static String key(String email) {
+        return email.trim().toLowerCase();
     }
 
     public void saveToFile(String filename) {

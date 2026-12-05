@@ -7,14 +7,10 @@ public class LoginService {
         this.system = system;
     }
 
+    /** Console wrapper around RecruitmentSystem.login, which holds the actual authentication logic. */
     public User login(String email, String password) {
-        for (User user : system.getAllUsers()) {
-            if (user.getEmail().equalsIgnoreCase(email) && user.getPassword().equals(password)) {
-                System.out.println("✅ Login successful.");
-                return user;
-            }
-        }
-        System.out.println("❌ Invalid credentials.");
-        return null;
+        User user = system.login(email, password);
+        System.out.println(user != null ? "✅ Login successful." : "❌ Invalid credentials.");
+        return user;
     }
 }
